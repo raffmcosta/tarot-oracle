@@ -9,6 +9,11 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@ai-sdk/anthropic": "^3.0.53",
+    "@ai-sdk/react": "^3.0.110",
+    "ai": "^6.0.108",
+    "clsx": "^2.1.1",
+    "framer-motion": "^12.34.4",
     "next": "16.1.6",
     "react": "19.2.3",
     "react-dom": "19.2.3"

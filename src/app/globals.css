@@ -1,26 +1,82 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Core mystic palette */
+  --color-mystic-950: #0a0a1a;
+  --color-mystic-900: #0f0f2e;
+  --color-mystic-800: #1a1a3e;
+  --color-mystic-700: #2a2a5e;
+  --color-mystic-600: #3d3d7e;
+
+  /* Gold accents */
+  --color-gold: #d4a853;
+  --color-gold-light: #f0d68a;
+  --color-gold-dark: #9a7b3c;
+
+  /* Suit colors */
+  --color-arcana-wands: #e67e22;
+  --color-arcana-cups: #3498db;
+  --color-arcana-swords: #95a5a6;
+  --color-arcana-pentacles: #27ae60;
+  --color-arcana-major: #8e44ad;
+
+  /* Fonts */
+  --font-heading: var(--font-cinzel), serif;
+  --font-body: var(--font-cormorant), serif;
+
+  /* Animations */
+  --animate-twinkle: twinkle 3s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-glow-pulse: glowPulse 2s ease-in-out infinite;
+  --animate-card-deal: cardDeal 0.6s ease-out forwards;
+  --animate-fade-in: fadeIn 0.5s ease-out forwards;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 5px rgba(212, 168, 83, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(212, 168, 83, 0.6); }
+}
+
+@keyframes cardDeal {
+  0% { opacity: 0; transform: scale(0.5) translateY(50px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-mystic-950);
+  color: var(--color-gold-light);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: rgba(212, 168, 83, 0.3);
+  color: var(--color-gold-light);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-mystic-950);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-mystic-700);
+  border-radius: 9999px;
 }
